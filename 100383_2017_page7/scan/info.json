@@ -1,0 +1,36 @@
+{
+  "key": {
+    "sha": "7af9f0c434778d99c791085f29cbafcdbb8a9c6ec92ab7d27209c9d6f4484ed4",
+    "rotate": 0,
+    "version": 1
+  },
+  "tile": 512,
+  "format": "webp",
+  "levels": [
+    {
+      "w": 1706,
+      "h": 2211,
+      "cols": 4,
+      "rows": 5
+    },
+    {
+      "w": 853,
+      "h": 1106,
+      "cols": 2,
+      "rows": 3
+    },
+    {
+      "w": 427,
+      "h": 553,
+      "cols": 1,
+      "rows": 2
+    },
+    {
+      "w": 214,
+      "h": 277,
+      "cols": 1,
+      "rows": 1
+    }
+  ],
+  "bytes": 163248
+}
