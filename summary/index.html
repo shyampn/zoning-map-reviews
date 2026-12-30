@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Zoning maps: progress and hours</title>
+<link rel="stylesheet" href="summary.css">
+</head>
+<body>
+<header>
+  <h1>Progress and hours</h1>
+  <span id="updated" class="muted"></span>
+  <div class="grow"></div>
+  <button id="refresh" hidden>Refresh</button>
+  <a href="../">All review pages</a>
+</header>
+<main>
+  <p id="error" class="errbox" role="alert" hidden></p>
+  <form id="signin" class="card" hidden>
+    <h2>Collaborators only</h2>
+    <p>The numbers are in the private repository. Paste the same GitHub token you use to send reviews. It stays in this browser.</p>
+    <label>Repository <input id="repo" autocomplete="off" spellcheck="false" placeholder="owner/name"></label>
+    <label>Token <input id="token" type="password" autocomplete="off" spellcheck="false"></label>
+    <button class="primary">Show the summary</button>
+  </form>
+
+  <div id="content" hidden>
+    <section class="card" aria-labelledby="h-now">
+      <h2 id="h-now">Where the maps are now</h2>
+      <div id="now-tiles" class="tiles"></div>
+      <div id="state-bar" class="statebar"></div>
+      <ul id="state-legend" class="legend"></ul>
+    </section>
+
+    <div class="filter" role="group" aria-label="Time range">
+      <span>Work done in</span>
+      <button data-days="7">Last 7 days</button><button data-days="30">Last 30 days</button><button data-days="0">All time</button>
+    </div>
+
+    <section class="card" aria-labelledby="h-people">
+      <h2 id="h-people">Hours by GitHub account</h2>
+      <div class="scroll"><table id="people"></table></div>
+      <h3>Hours per week</h3>
+      <div id="chart-hours" class="chart"></div>
+      <p id="hours-note" class="muted"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-progress">
+      <h2 id="h-progress">Progress</h2>
+      <div id="progress-tiles" class="tiles"></div>
+      <h3>Maps approved per week</h3>
+      <div id="chart-approved" class="chart"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-claude">
+      <h2 id="h-claude">Claude's time</h2>
+      <p class="muted">Logged per map by the pipeline. Not part of anyone's hours.</p>
+      <div id="claude-tiles" class="tiles"></div>
+      <h3>Claude's hours per week</h3>
+      <div id="chart-claude" class="chart"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-maps">
+      <h2 id="h-maps">Every map</h2>
+      <label class="inline">Show <select id="state-filter"></select></label>
+      <div class="scroll tall"><table id="maps"></table></div>
+    </section>
+  </div>
+</main>
+<div id="tip" hidden></div>
+<script src="config.js"></script>
+<script src="summary.js"></script>
+</body>
+</html>
